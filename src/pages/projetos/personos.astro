@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro'
+import Lines from '../../components/Lines.astro'
+import Tech from '../../components/Tech.astro'
+import { mailto, personos, personosPagina as pg } from '../../data/portfolio'
+
+const titulo = 'Personos · José Gabriel'
+const descricao = 'Personos: app de produtividade que junta tarefas, estudos, finanças, agenda, GitHub e chat da equipe numa tela só. Produto da 2G Sistemas que nasceu de uma ideia do José Gabriel.'
+---
+<Base titulo={titulo} descricao={descricao} caminho="/projetos/personos">
+  <main id="top">
+    <!-- ABERTURA -->
+    <section class="wrap pt-[112px] pb-12 lg:pt-[128px]" aria-labelledby="h1">
+      <a class="link-text inline-flex items-center gap-2" href="/#projetos" data-up>← Todos os projetos</a>
+      <div class="mt-8 flex flex-col gap-5" data-up>
+        <span class="tag" style={`--tone:${personos.tone}`}>{personos.tag}</span>
+        <h1 id="h1" class="h-hero">Personos</h1>
+        <p class="lead max-w-[40rem]">{personos.texto}</p>
+        <div class="mt-2 flex flex-wrap items-center gap-3">
+          <a class="btn btn-primary" href={mailto}>Falar comigo</a>
+          <a class="btn btn-secondary" href="/#projetos">Ver outros projetos</a>
+        </div>
+        <p class="text-[14px] text-fg-4">Ainda não tem versão pública no ar. Se quiser ver funcionando, é só me chamar.</p>
+      </div>
+      <div class="shot shot-lg mt-12">
+        <div class="browser" data-ui>
+          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="/fotos/personos-hoje.webp" width="2160" height="1200" alt={personos.alt} fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEMA -->
+    <section class="sec wrap wrap-narrow" aria-labelledby="h-prob">
+      <Lines as="h2" class="h-sec" id="h-prob" lines={['O problema', '<span class="text-fg-3">que ele resolve.</span>']} />
+      <p class="lead mt-6 max-w-[42rem]" data-up>{pg.problema}</p>
+    </section>
+
+    <!-- O QUE FAZ -->
+    <section class="sec wrap" aria-labelledby="h-faz">
+      <Lines as="h2" class="h-sec" id="h-faz" lines={['O que o app faz.', '<span class="text-fg-3">Tudo isso já funciona.</span>']} />
+      <ul class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {pg.modulos.map(([nome, texto]) => (
+          <li class="glass flex flex-col gap-2 p-5" data-card>
+            <h3 class="text-[18px] font-medium text-fg">{nome}</h3>
+            <p class="text-[15px] leading-[1.55] text-fg-2">{texto}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- TELAS -->
+    <section class="sec wrap" aria-labelledby="h-telas">
+      <Lines as="h2" class="h-sec" id="h-telas" lines={['Algumas telas.', '<span class="text-fg-3">Dados de exemplo.</span>']} />
+      <div class="mt-12 grid gap-8 md:grid-cols-2">
+        {pg.telas.map((t) => (
+          <figure class="flex flex-col gap-3" data-up>
+            <div class="browser">
+              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <img src={`/fotos/${t.arquivo}.webp`} width={t.w} height={t.h} alt={t.alt} loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="text-[15px] text-fg-4">{t.titulo}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <!-- MINHA PARTE -->
+    <section class="sec wrap wrap-narrow" aria-labelledby="h-parte">
+      <Lines as="h2" class="h-sec" id="h-parte" lines={['Minha parte', '<span class="text-fg-3">e como foi feito.</span>']} />
+      <ul class="mt-10 max-w-[42rem] space-y-3 text-[17px] leading-[1.6] text-fg-2" data-up>
+        {pg.minhaParte.map((p) => <li class="pt-item">{p}</li>)}
+      </ul>
+      <h3 class="mt-12 text-[14px] font-medium text-fg">Tecnologias</h3>
+      <div class="mt-4 flex flex-wrap gap-2.5" data-up>
+        {pg.tecnologias.map(([nome, ic]) => <Tech nome={nome} ic={ic} />)}
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="sec wrap wrap-narrow pt-8" aria-labelledby="h-fim">
+      <div class="glass flex flex-col items-center px-6 py-14 text-center md:px-12 md:py-16" data-card>
+        <Lines as="h2" class="h-sec" id="h-fim" lines={['Quer ver de perto?', '<span class="text-fg-3">Eu mostro.</span>']} />
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a class="btn btn-primary" href={mailto}>Falar comigo</a>
+          <a class="btn btn-secondary" href="/#projetos">Ver outros projetos</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

@@ -1,0 +1,14 @@
+---
+// Chip de tecnologia: logo (cor da marca; logos escuros demais viram a cor do texto) + nome.
+interface Props { nome: string; ic?: { path: string; hex: string }; grande?: boolean }
+const { nome, ic, grande = false } = Astro.props
+const escuro = ic ? (() => { const n = parseInt(ic.hex, 16); return (n >> 16) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114 < 70 })() : false
+---
+<span class:list={['tech', grande && 'tech-lg']}>
+  {ic ? (
+    <svg width={grande ? 24 : 20} height={grande ? 24 : 20} viewBox="0 0 24 24" fill={escuro ? 'currentColor' : '#' + ic.hex} aria-hidden="true"><path d={ic.path} /></svg>
+  ) : (
+    <span class="tech-dot" aria-hidden="true"></span>
+  )}
+  {nome}
+</span>

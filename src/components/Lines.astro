@@ -1,0 +1,7 @@
+---
+// Título quebrado em linhas mascaradas (animação de revelar). As linhas aceitam HTML simples, ex.: <span class="text-coral">.
+const { lines, as: Tag = 'h2', class: cls = '', ...rest } = Astro.props
+---
+<Tag class={cls} data-reveal {...rest}>
+  {lines.map((l) => <span class="line"><span set:html={l} /></span>)}
+</Tag>

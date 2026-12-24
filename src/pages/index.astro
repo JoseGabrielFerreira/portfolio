@@ -1,0 +1,211 @@
+---
+import Base from '../layouts/Base.astro'
+import Lines from '../components/Lines.astro'
+import Tech from '../components/Tech.astro'
+import { mailto, email, linkedin, github, curriculo, projetos, stack, trajetoria, extrasTrajetoria } from '../data/portfolio'
+
+const titulo = 'José Gabriel · Desenvolvedor Full Stack'
+const descricao = 'Desenvolvedor na 2G Sistemas e aluno de Ciência da Computação na UniFAJ. Seis projetos: Branf, FogSale, FrogsPay, site da 2G e mais.'
+const pessoa = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'José Gabriel Ferreira Batista da Cruz',
+  alternateName: 'José Gabriel',
+  jobTitle: 'Desenvolvedor Full Stack',
+  email,
+  address: { '@type': 'PostalAddress', addressLocality: 'Pedreira', addressRegion: 'SP', addressCountry: 'BR' },
+  sameAs: [linkedin, github],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'UniFAJ' },
+  worksFor: { '@type': 'Organization', name: '2G Sistemas' },
+}
+const [destaque, ...grade0] = projetos
+// grade 3×2: 2G, FogSale, FrogsPay / Personos, Tabby
+const ordem = ['2g', 'fogsale', 'frogspay', 'personos', 'tabby']
+const grade = ordem.map((id) => grade0.find((p) => p.id === id)!)
+---
+<Base titulo={titulo} descricao={descricao}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(pessoa)} />
+
+  <main>
+    <!-- HERO: o baralho é a peça principal (trilho de rolagem no PC); o retrato é um cartão que se sobrepõe ao canto -->
+    <div id="top" class="trilho hero-bg" data-trilho>
+      <section class="palco" aria-labelledby="h1">
+        <div class="wrap k-wrap">
+          <div class="k-texto">
+            <h1 id="h1" class="h-hero">Oi, eu sou o<br />José Gabriel.<br /><span class="text-fg-3">Desenvolvedor<br />Full Stack.</span></h1>
+            <p class="lead mt-6" data-up>Busco estágio em desenvolvimento. Seis projetos da 2G Sistemas desde outubro. <b>Arraste o baralho ou role:</b> as cartas giram e cada uma abre o projeto.</p>
+            <div class="mt-6 flex flex-wrap items-center gap-3" data-up>
+              <a class="btn btn-primary" href={mailto}>Falar comigo</a>
+              <a class="btn btn-secondary" href="#projetos">Ver projetos</a>
+            </div>
+            <p class="mt-4" data-up><a class="link-text" href={curriculo} download>Baixar currículo (PDF)</a></p>
+          </div>
+
+          <div class="k-dir">
+            <div class="deck" data-deck role="group" aria-label="Baralho de projetos. Arraste ou use as setas para trocar">
+              {projetos.map((p, i) => (
+                <div class="deck-card" data-i={i} data-id={p.id}>
+                  <img src={`/fotos/${p.img}.webp`} width="1440" height="900" alt={p.alt} draggable="false" decoding="async" fetchpriority={i === 0 ? 'high' : undefined} />
+                </div>
+              ))}
+            </div>
+            <div class="deck-ctl">
+              <button id="deck-prev" type="button" class="icon-link" aria-label="Projeto anterior">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L6 10l6 6" /></svg>
+              </button>
+              <p class="deck-label"><span id="deck-label" aria-live="polite"><b>{projetos[0].nome}</b> · 1 de {projetos.length}</span></p>
+              <button id="deck-next" type="button" class="icon-link" aria-label="Próximo projeto">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l6 6-6 6" /></svg>
+              </button>
+            </div>
+
+            <!-- COMO O BARALHO ANDA -->
+            <div id="como" class="k-rail" aria-labelledby="h-como">
+              <p class="como-cap text-[13px] font-medium tracking-[.12em] text-fg-3">COMO O BARALHO ANDA</p>
+              <Lines as="h2" class="como-t mt-2" id="h-como" lines={['Cada carta é um projeto.', '<span class="text-fg-3">Role e elas giram.</span>']} />
+              <p class="como-p lead mt-4">Ao rolar, o baralho da abertura fica preso na tela: a carta da frente vira de lado, a próxima sobe e o nome embaixo troca. Também dá para arrastar com o mouse ou o dedo. São seis projetos.</p>
+              <ol class="como-l" data-lista>
+                {projetos.map((p, i) => (
+                  <li><button type="button" data-i={i} data-cor={p.cor} aria-current={i === 0 ? 'true' : 'false'}><span class="n">{String(i + 1).padStart(2, '0')}</span><b>{p.nome}</b><i>{p.gancho}</i></button></li>
+                ))}
+              </ol>
+            </div>
+
+            <div class="k-card" style={`--k-cor:${projetos[0].cor}`}>
+              <div class="k-foto">
+                <img src="/fotos/avatar-card.webp" width="920" height="920" alt="José Gabriel" loading="eager" />
+                <span class="k-fade" aria-hidden="true"></span>
+              </div>
+              <div class="k-nome"><b>José Gabriel</b><span>Desenvolvedor Full Stack</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PROJETOS: uma cena só, com a página de cada projeto rolando de verdade -->
+    <section id="projetos" class="sec wrap" aria-labelledby="h-proj">
+      <Lines as="h2" class="h-sec" id="h-proj" lines={['O que eu construí.', '<span class="text-fg-3">Com o que eu fiz em cada um.</span>']} />
+
+      <div class="pj mt-10" data-pj>
+        <ol class="pj-lista" role="tablist" aria-label="Projetos">
+          {projetos.map((p, i) => (
+            <li><button type="button" role="tab" data-pj-i={i} data-host={p.host} id={`pj-t-${i}`} aria-controls={`pj-m-${i}`} aria-selected={i === 0 ? 'true' : 'false'}><span class="n">{String(i + 1).padStart(2, '0')}</span><span class="t"><b>{p.nome}</b><i>{p.gancho}</i></span></button></li>
+          ))}
+        </ol>
+
+        <div class="pj-cena">
+          <div class="br">
+            <div class="br-bar" aria-hidden="true"><i></i><i></i><i></i><span class="br-url" data-pj-url>{projetos[0].host}</span></div>
+            <div class="br-vp">
+              {projetos.map((p, i) => (
+                <div class:list={['pj-m', i === 0 && 'on']} data-pj-m={i} id={`pj-m-${i}`} role="tabpanel" aria-labelledby={`pj-t-${i}`}>
+                  {(p.tipo === 'video' || p.tipo === 'rolar') && (
+                    <video muted playsinline preload={i === 0 ? 'auto' : 'metadata'} poster={`/fotos/${p.id}-poster.webp`} aria-label={p.alt} data-video>
+                      <source src={`/fotos/${p.id === 'branf' ? 'branf-nota' : p.id + '-pagina'}.mp4`} type="video/mp4" />
+                    </video>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="pj-info">
+            {projetos.map((p, i) => (
+              <article class:list={['pj-i', i === 0 && 'on']} data-pj-info={i}>
+                <div class="flex flex-wrap items-center gap-2"><span class="tag">{p.tag}</span>{p.status && <span class="sel">{p.status}</span>}</div>
+                <h3 class="mt-3 text-[26px] font-bold tracking-tight">{p.nome}</h3>
+                <p class="mt-2 text-[16px] leading-[1.55] text-fg-2">{p.texto}</p>
+                <p class="parte mt-4"><b>Minha parte</b>{p.parte}</p>
+                <p class="stack-line mt-4">{p.stack}</p>
+                {p.url && (
+                  <a class="t-learn mt-4 mr-6 inline-flex items-center gap-1.5 text-[15px] font-medium text-fg" href={p.url} target="_blank" rel="noopener">
+                    Ver no ar
+                    <span class="t-learn-chevron" aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {p.pagina && (
+                  <a class="t-learn mt-4 mr-6 inline-flex items-center gap-1.5 text-[15px] font-medium text-fg" href={p.pagina}>
+                    Estudo de caso
+                    <span class="t-learn-chevron" aria-hidden="true">→</span>
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK: abas por grupo, os chips entram um a um -->
+    <section id="stack" class="sec wrap" aria-labelledby="h-stack">
+      <div class="st">
+        <div>
+          <Lines as="h2" class="h-sec" id="h-stack" lines={['Do banco de dados', '<span class="text-fg-3">ao último pixel.</span>']} />
+          <p class="st-nota lead mt-6" data-st-nota>{stack[0].nota}</p>
+        </div>
+        <div>
+          <div class="st-abas" role="tablist" aria-label="Grupos de tecnologia">
+            {stack.map((g, i) => <button type="button" role="tab" data-st-i={i} aria-selected={i === 0 ? 'true' : 'false'}>{g.rotulo}</button>)}
+          </div>
+          <div class="st-paineis">
+            {stack.map((g, i) => (
+              <div class:list={['st-p', i === 0 && 'on']} data-st-p={i} data-nota={g.nota} role="tabpanel">
+                {g.itens.map(([nome, ic], k) => <span style={`--d:${k * 55}ms`}><Tech nome={nome} ic={ic} grande /></span>)}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAJETÓRIA: quatro passos numa linha que se desenha com a rolagem -->
+    <section id="trajetoria" class="sec wrap pt-0" aria-labelledby="h-traj">
+      <Lines as="h2" class="h-sec" id="h-traj" lines={['Por onde passei.', '<span class="text-fg-3">E onde estou.</span>']} />
+      <ol class="tj mt-12" data-tj>
+        <span class="tj-fill" aria-hidden="true"></span>
+        {trajetoria.map((t) => (
+          <li class="tj-i" data-tj-i>
+            <span class="tj-dot" aria-hidden="true"></span>
+            <div class="glass tj-c">
+              {t.periodo && <p class="text-[13px] font-medium text-fg-4">{t.periodo}</p>}
+              <h3 class="mt-1 text-[19px] font-bold tracking-tight text-fg">{t.cargo}</h3>
+              <p class="text-[14px] text-fg-3">{t.lugar}</p>
+              <p class="mt-3 text-[15px] leading-[1.5] text-fg-2">{t.texto}</p>
+              <ul class="mt-2 space-y-2 text-[14.5px] leading-[1.45] text-fg-2">
+                {t.pontos.map((p) => <li class="pt-item">{p}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <ul class="tj-extra mt-6">{extrasTrajetoria.map((e) => <li>{e}</li>)}</ul>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="wrap pb-16 pt-8 lg:pb-24" aria-labelledby="h-contato">
+      <div class="ct hero-bg" data-card>
+        <div>
+          <p class="text-[13px] font-medium tracking-[.12em] text-fg-3">CONTATO</p>
+          <Lines as="h2" class="h-sec mt-3" id="h-contato" lines={['Vamos conversar?', '<span class="text-fg-3">Me manda uma mensagem.</span>']} />
+          <p class="lead mt-5">Busco estágio em desenvolvimento: presencial, híbrido ou remoto. Respondo rápido.</p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a class="btn btn-primary" href={mailto}>Falar comigo</a>
+            <button id="copiar" type="button" class="btn btn-secondary" data-email={email}><span class="t-text-swap" id="copiar-txt">Copiar e-mail</span></button>
+            <a class="btn btn-secondary" href={curriculo} download>Baixar currículo</a>
+          </div>
+          <ul class="ct-lista mt-8">
+            <li><a href={mailto}><span>E-mail</span><b>{email}</b><i aria-hidden="true">→</i></a></li>
+            <li><a href={linkedin} target="_blank" rel="noopener"><span>LinkedIn</span><b>/in/josegabrielcruz</b><i aria-hidden="true">↗</i></a></li>
+            <li><a href={github} target="_blank" rel="noopener"><span>GitHub</span><b>/JoseGabrielFerreira</b><i aria-hidden="true">↗</i></a></li>
+          </ul>
+        </div>
+        <a class="carta-vazia" href={mailto} aria-label="Falar comigo por e-mail">
+          <span class="cv-mais" aria-hidden="true">+</span>
+          <span class="cv-t">A próxima carta pode ser da sua empresa</span>
+          <span class="cv-s">Mande uma mensagem →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</Base>
