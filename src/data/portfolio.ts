@@ -46,7 +46,7 @@ export const personos = {
 // ordem do baralho e da lista de projetos
 export const projetos: Projeto[] = [
   {
-    id: 'branf', cor: '#1f9d6b', tipo: 'video', host: 'branf · em homologação', nome: 'Branf', tag: 'Destaque · produto da 2G', gancho: 'A nota se imprime', img: 'branf', status: 'Em homologação',
+    id: 'branf', cor: '#1f9d6b', tipo: 'video', host: 'branf-lp.pages.dev', url: 'https://branf-lp.pages.dev', nome: 'Branf', tag: 'Destaque · produto da 2G', gancho: 'A nota se imprime', img: 'branf', status: 'Em homologação',
     texto: 'Landing da API de nota fiscal. Uma NFC-e em 3D se imprime enquanto a pessoa rola e conta a emissão em oito passos.',
     parte: 'Direção, desenho no canvas e código. A nota é WebGL puro, sem biblioteca.',
     stack: 'Astro · GSAP · WebGL · Tailwind', alt: 'Landing da Branf com a nota fiscal em 3D',
